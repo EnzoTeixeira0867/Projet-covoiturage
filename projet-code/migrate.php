@@ -1,6 +1,5 @@
 <?php
 
-// Ce fichier est lancé depuis la racine de l'application : php migrate.php
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit('Ce script doit être exécuté en ligne de commande.');
@@ -12,7 +11,6 @@ $migrationCourante = null;
 try {
     require_once __DIR__ . '/config/database.php';
 
-    // 1. Vérifier tous les fichiers avant de modifier la base.
     $dossierMigrations = __DIR__ . '/migrations';
 
     if (!is_dir($dossierMigrations) || !is_readable($dossierMigrations)) {
@@ -50,7 +48,6 @@ try {
             throw new RuntimeException("Fichier de migration illisible : {$nom}");
         }
 
-        // L'échec de lecture est traité par un message explicite ci-dessous.
         $sql = @file_get_contents($fichier);
 
         if ($sql === false || trim($sql) === '') {
@@ -61,7 +58,6 @@ try {
         $migrations[$nom] = $sql;
     }
 
-    // 2. Ouvrir la base et créer l'historique si nécessaire.
     $connexion = obtenirConnexion();
     $connexion->exec('CREATE TABLE IF NOT EXISTS migrations (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -69,7 +65,6 @@ try {
         executed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )');
 
-    // 3. Lire l'historique des migrations déjà exécutées.
     $requete = $connexion->query('SELECT migration FROM migrations');
     $migrationsExecutees = $requete->fetchAll(PDO::FETCH_COLUMN);
     $requete->closeCursor();
@@ -79,7 +74,6 @@ try {
     );
     $nombreAppliquees = 0;
 
-    // 4. Appliquer chaque nouveau fichier avec son historique dans une transaction.
     foreach ($migrations as $nom => $sql) {
         if (in_array($nom, $migrationsExecutees, true)) {
             continue;

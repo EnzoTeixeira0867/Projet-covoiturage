@@ -6,6 +6,7 @@ require_once __DIR__ . '/../Controller/inscriptionControleur.php';
 require_once __DIR__ . '/../Controller/connexionControleur.php';
 require_once __DIR__ . '/../Controller/accueilControleur.php';
 require_once __DIR__ . '/../Controller/deconnexionControleur.php';
+require_once __DIR__ . '/../Controller/offreControleur.php';
 
 function afficherErreur404(string $action = ''): void
 {
@@ -35,12 +36,10 @@ function afficherErreur405(array $methodesAutorisees = [], string $methode = '')
 
 function routerRequete(PDO $connexion): void
 {
-    // Le fichier retourne un tableau : le relire à chaque appel du routeur.
     $routes = require __DIR__ . '/../../config/routes.php';
     $action = $_GET['action'] ?? 'bienvenue';
     $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
-    // Une action peut aussi être envoyée sous forme de tableau dans l'URL.
     if (!is_string($action) || !array_key_exists($action, $routes)) {
         afficherErreur404(is_string($action) ? $action : '');
         return;
@@ -57,5 +56,7 @@ function routerRequete(PDO $connexion): void
         'connexion' => gererConnexion($connexion),
         'accueil' => afficherAccueil($connexion),
         'deconnexion' => gererDeconnexion(),
+        'publier_offre' => publierOffre($connexion),
+        'confirmation_offre' => confirmerOffre($connexion),
     };
 }

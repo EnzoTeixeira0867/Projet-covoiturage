@@ -28,6 +28,7 @@
             <a href="index.php?action=bienvenue"<?= $pageCourante === 'bienvenue' ? ' class="active" aria-current="page"' : '' ?>>Bienvenue</a>
             <?php if (isset($_SESSION['utilisateur']['id'])): ?>
                 <a href="index.php?action=accueil"<?= $pageCourante === 'accueil' ? ' class="active" aria-current="page"' : '' ?>>Espace enseignant</a>
+                <a href="index.php?action=publier_offre"<?= $pageCourante === 'publier_offre' ? ' class="active" aria-current="page"' : '' ?>>Publier une offre</a>
                 <a href="index.php?action=deconnexion" class="btn-deconnexion">Se déconnecter</a>
             <?php else: ?>
                 <a href="index.php?action=inscription"<?= $pageCourante === 'inscription' ? ' class="active" aria-current="page"' : '' ?>>Créer un compte</a>

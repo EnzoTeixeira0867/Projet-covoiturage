@@ -46,7 +46,6 @@ function creerUtilisateur(
     ]);
 }
 
-
 function authentifierUtilisateur(PDO $connexion, string $email, string $motDePasse): ?array
 {
     $requete = $connexion->prepare(
@@ -63,7 +62,6 @@ function authentifierUtilisateur(PDO $connexion, string $email, string $motDePas
         return null;
     }
 
-        // Ne pas exposer le hash du mot de passe au reste de l'application
     unset($utilisateur['password']);
 
     return $utilisateur;

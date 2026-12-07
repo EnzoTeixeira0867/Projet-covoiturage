@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Affiche un fragment de views/ dans le layout commun.
- * Le nom de la vue et les données sont choisis par le contrôleur.
- */
 function afficherVue(string $vue, array $donnees = []): void
 {
     extract($donnees, EXTR_SKIP);

@@ -7,4 +7,6 @@ return [
     'connexion' => ['GET', 'POST'],
     'accueil' => ['GET'],
     'deconnexion' => ['GET', 'POST'],
+    'publier_offre' => ['GET', 'POST'],
+    'confirmation_offre' => ['GET'],
 ];

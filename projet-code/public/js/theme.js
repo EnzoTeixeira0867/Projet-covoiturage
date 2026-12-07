@@ -1,7 +1,3 @@
-/**
- * Gestionnaire du thème Clair / Sombre (Dark / Light mode toggle)
- * Entièrement côté client — aucun impact sur le backend.
- */
 (function () {
     const STORAGE_KEY = 'covoit_theme';
 
@@ -24,7 +20,6 @@
         }
     }
 
-    // Initialisation
     const currentTheme = getPreferredTheme();
     applyTheme(currentTheme);
 
@@ -42,11 +37,9 @@
         });
     });
 
-    // Écoute des préférences système si l'utilisateur n'a pas forcé de choix
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
         if (!localStorage.getItem(STORAGE_KEY)) {
             applyTheme(e.matches ? 'dark' : 'light');
         }
     });
 })();
-

@@ -45,7 +45,6 @@ function traiterInscription(PDO $connexion): void
 
     $erreurs = [];
 
-    // 4 champs pour correction (hors mot de passe et code)
     $donnees = [
         'nom' => $nomSaisi,
         'prenom' => $prenomSaisi,
@@ -53,7 +52,6 @@ function traiterInscription(PDO $connexion): void
         'tel' => $telSaisi,
     ];
 
-    // Disponibilité du code d'inscription dans les paramètres
     $codeAttendu = recupererCodeInscription($connexion);
     if ($codeAttendu === null) {
         $erreurs[] = 'Le service d’inscription est indisponible. Réessayez plus tard.';
@@ -61,17 +59,14 @@ function traiterInscription(PDO $connexion): void
         return;
     }
 
-    // Validation du nom
     if ($nom === '') {
         $erreurs['nom'] = 'Le nom est obligatoire.';
     }
 
-    // Validation du prénom
     if ($prenom === '') {
         $erreurs['prenom'] = 'Le prénom est obligatoire.';
     }
 
-    // Validation du mail
     if ($email === '') {
         $erreurs['email'] = 'L’adresse électronique est obligatoire.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -80,7 +75,6 @@ function traiterInscription(PDO $connexion): void
         $erreurs['email'] = 'Cette adresse électronique est déjà utilisée.';
     }
 
-    // Validation du numéro de téléphone
     $telChiffres = preg_replace("/[^0-9]/", '', $tel);
     if (str_starts_with($telChiffres, '33') && strlen($telChiffres) === 11) {
         $telChiffres = '0' . substr($telChiffres, 2);
@@ -92,25 +86,21 @@ function traiterInscription(PDO $connexion): void
         $erreurs['tel'] = 'Le numéro de téléphone n’est pas valide. Format attendu : 10 chiffres (ex. 06 00 00 00 01).';
     }
 
-    // Validation du mot de passe
     if ($password === '') {
         $erreurs['password'] = 'Le mot de passe est obligatoire.';
     }
 
-    // Validation du code d'inscription
     if ($code === '') {
         $erreurs['code'] = 'Le code d’inscription est obligatoire.';
     } elseif ($code !== $codeAttendu) {
         $erreurs['code'] = 'Le code d’inscription est incorrect.';
     }
 
-    // Réaffichage du formulaire pour correction
     if ($erreurs !== []) {
         afficherFormulaireInscription($donnees, $erreurs);
         return;
     }
 
-    // Enregistrement du compte
     try {
         $reussite = creerUtilisateur(
             $connexion,
@@ -127,10 +117,8 @@ function traiterInscription(PDO $connexion): void
             return;
         }
 
-        // Confirmation et proposition de connexion
         afficherFormulaireInscription([], [], true);
     } catch (PDOException $exception) {
-        // En cas de conflit d'unicité (ex. deux inscriptions simultanées avec le même email)
         if (str_contains($exception->getMessage(), 'UNIQUE constraint failed') || $exception->getCode() === '23000') {
             $erreurs['email'] = 'Cette adresse électronique est déjà utilisée.';
         } else {
